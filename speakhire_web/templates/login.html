@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-layout">
+    <article class="auth-showcase floating-card">
+      <p class="eyebrow">Welcome back</p>
+      <h1 class="auth-title">Get back into interview practice with a cleaner, smarter dashboard.</h1>
+      <p class="auth-copy">
+        Continue your English speaking sessions, track your latest scores, and improve answer quality with AI-guided interview coaching.
+      </p>
+
+      <div class="auth-points">
+        <div class="auth-point">
+          <strong>Track real progress</strong>
+          <span>Confidence, clarity, fillers, and speaking history stay in one place.</span>
+        </div>
+        <div class="auth-point">
+          <strong>Practice with structure</strong>
+          <span>HR, technical, and behavioral rounds are ready inside your dashboard.</span>
+        </div>
+        <div class="auth-point">
+          <strong>Upgrade only when ready</strong>
+          <span>Free users can still practice before choosing the Pro plan.</span>
+        </div>
+      </div>
+
+      <div class="auth-preview-card">
+        <img src="{{ url_for('static', filename='hero-product.png') }}" alt="SpeakHire AI dashboard preview" class="auth-preview-image" />
+      </div>
+    </article>
+
+    <article class="auth-form-panel floating-card">
+      <div class="auth-form-head">
+        <p class="eyebrow">Login</p>
+        <h2 class="auth-form-title">Access your dashboard</h2>
+        <p class="form-note">Enter your account details to continue practicing.</p>
+      </div>
+
+      <form method="post" class="auth-form">
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Minimum 6 characters" required />
+        </label>
+        <button class="primary-button auth-submit" type="submit">Login</button>
+      </form>
+
+      <div class="auth-divider"><span>New to SpeakHire?</span></div>
+      <a class="secondary-button auth-alt-action" href="{{ url_for('register') }}">Create your account</a>
+    </article>
+  </section>
+</main>
+{% endblock %}

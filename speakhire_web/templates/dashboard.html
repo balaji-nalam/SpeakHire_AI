@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="dashboard-shell">
+  <section class="dashboard-hero">
+    <div>
+      <p class="eyebrow">Main menu</p>
+      <h1>Hi {{ current_user["full_name"] }}, let’s sharpen your interview English.</h1>
+      <p class="hero-body">
+        Practice speaking, review your recent scores, and upgrade to Pro when you want deeper coaching.
+      </p>
+    </div>
+    <div class="plan-panel floating-card">
+      <span class="plan-tag">{{ current_user["plan_name"] }}</span>
+      <h3>Current plan</h3>
+      <p class="plan-price">{% if current_user["plan_name"] == "SpeakHire Pro" %}Rs 199 / month{% else %}Free{% endif %}</p>
+      {% if current_user["plan_name"] != "SpeakHire Pro" %}
+      <form method="post" action="{{ url_for('upgrade') }}">
+        <input type="hidden" name="plan_name" value="SpeakHire Pro" />
+        <button class="primary-button" type="submit">Upgrade to Pro</button>
+      </form>
+      {% else %}
+      <p class="muted-line">Advanced future features are unlocked in this local build.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card floating-card">
+      <span class="stat-label">Practice entries</span>
+      <strong>{{ totals["total_sessions"] }}</strong>
+    </article>
+    <article class="stat-card floating-card">
+      <span class="stat-label">Average confidence</span>
+      <strong>{{ "%.0f"|format(totals["avg_confidence"]) }}</strong>
+    </article>
+    <article class="stat-card floating-card">
+      <span class="stat-label">Average clarity</span>
+      <strong>{{ "%.0f"|format(totals["avg_clarity"]) }}</strong>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <aside class="tool-card floating-card">
+      <p class="eyebrow">Practice setup</p>
+      <h3>Start an interview round</h3>
+      <label>
+        Interview track
+        <select id="trackSelect">
+          <option value="hr">HR Introduction</option>
+          <option value="technical">Technical Round</option>
+          <option value="behavioral">Behavioral Round</option>
+        </select>
+      </label>
+      <label>
+        English level
+        <select id="levelSelect">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </label>
+      <label>
+        Focus area
+        <select id="focusSelect">
+          <option value="fluency">Fluency</option>
+          <option value="confidence">Confidence</option>
+          <option value="grammar">Grammar</option>
+          <option value="storytelling">Storytelling</option>
+        </select>
+      </label>
+      <label class="toggle-line">
+        <input type="checkbox" id="speakToggle" checked />
+        <span>Read questions aloud</span>
+      </label>
+      <div class="button-stack">
+        <button class="primary-button" id="startSessionBtn" type="button">Start Practice</button>
+        <button class="secondary-button" id="micBtn" type="button">Use Microphone</button>
+        <button class="secondary-button" id="stopVoiceBtn" type="button">Stop Voice</button>
+      </div>
+      <div class="inline-note">
+        <strong>Status:</strong>
+        <span id="appStatus">{{ "Gemini-backed coach online." if ai_ready else "Running with local fallback coach." }}</span>
+      </div>
+    </aside>
+
+    <section class="transcript-card floating-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Live practice</p>
+          <h3>Interview transcript</h3>
+        </div>
+        <span class="status-badge" id="providerPill">{{ "Gemini" if ai_ready else "Local Coach" }}</span>
+      </div>
+      <div class="conversation-log" id="conversationLog"></div>
+      <div class="answer-box">
+        <textarea id="answerInput" placeholder="Type your answer here or use the microphone..."></textarea>
+        <button class="primary-button" id="sendAnswerBtn" type="button">Send Answer</button>
+      </div>
+    </section>
+
+    <aside class="feedback-card floating-card">
+      <p class="eyebrow">Progress review</p>
+      <h3>Your speaking feedback</h3>
+      <div class="mini-stats">
+        <div class="mini-stat"><span>Confidence</span><strong id="confidenceScore">--</strong></div>
+        <div class="mini-stat"><span>Clarity</span><strong id="clarityScore">--</strong></div>
+        <div class="mini-stat"><span>Words</span><strong id="wordCount">--</strong></div>
+        <div class="mini-stat"><span>Fillers</span><strong id="fillerCount">--</strong></div>
+      </div>
+      <div class="bullet-panel">
+        <h4>Strengths</h4>
+        <ul id="strengthList">
+          <li>Start a session to see your strengths.</li>
+        </ul>
+      </div>
+      <div class="bullet-panel">
+        <h4>Improve next</h4>
+        <ul id="improvementList">
+          <li>Your next improvements will appear here.</li>
+        </ul>
+      </div>
+      <div class="sample-panel" id="sampleUpgrade">Your upgraded answer suggestion will appear here.</div>
+    </aside>
+  </section>
+
+  <section class="history-section">
+    <div class="section-copy">
+      <p class="eyebrow">Recent activity</p>
+      <h2>Your saved practice history</h2>
+    </div>
+    <div class="history-list">
+      {% if recent %}
+        {% for item in recent %}
+        <article class="history-card">
+          <strong>{{ item["track"]|title }} round</strong>
+          <span>{{ item["level"] }} • {{ item["focus"]|title }}</span>
+          <p>Confidence {{ item["confidence_score"] }} • Clarity {{ item["clarity_score"] }}</p>
+          <small>{{ item["created_at"] }}</small>
+        </article>
+        {% endfor %}
+      {% else %}
+        <article class="history-card">
+          <strong>No history yet</strong>
+          <p>Your practice attempts will appear here after your first session.</p>
+        </article>
+      {% endif %}
+    </div>
+  </section>
+
+  <script>
+    window.SPEAKHIRE_BOOT = { aiReady: {{ "true" if ai_ready else "false" }}, dashboard: true };
+  </script>
+</main>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{{ schema_data|tojson }}
+</script>
+{% endblock %}
+
+{% block content %}
+<main class="marketing-page">
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">Publish-ready interview English platform</p>
+      <h1>Practice speaking for interviews with a website that looks professional and sells clearly.</h1>
+      <p class="hero-body">
+        SpeakHire AI helps users practice HR, technical, and behavioral interview English with voice input,
+        instant coaching, saved progress, and a simple Pro upgrade that feels trustworthy.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-button" href="{{ url_for('register') }}">Start Free</a>
+        <a class="secondary-button" href="#pricing">See Pro Plan</a>
+      </div>
+      <div class="trust-pills">
+        <span>No card required for free practice</span>
+        <span>Professional dashboard after login</span>
+        <span>Built to support real subscriptions</span>
+      </div>
+    </div>
+
+    <div class="hero-visual floating-card">
+      <img
+        src="{{ url_for('static', filename='hero-product.png') }}"
+        alt="SpeakHire AI dashboard preview"
+        class="hero-image"
+      />
+      <div class="visual-badge visual-badge-top">{{ "Professional AI coach online" if ai_ready else "Interview coach ready" }}</div>
+    </div>
+  </section>
+
+  <section class="three-grid">
+    <article class="info-card floating-card">
+      <h3>Voice-first practice</h3>
+      <p>Users can speak in the browser, see a transcript, and get feedback designed for interview improvement.</p>
+    </article>
+    <article class="info-card floating-card">
+      <h3>Clean premium path</h3>
+      <p>Free users still get value. Pro unlocks deeper coaching, saved history, and advanced future features.</p>
+    </article>
+    <article class="info-card floating-card">
+      <h3>SEO foundations</h3>
+      <p>Meta tags, canonical links, structured data, sitemap, robots, and Google verification support are in place.</p>
+    </article>
+  </section>
+
+  <section class="trust-band" id="trust">
+    <div class="section-copy">
+      <p class="eyebrow">User-side trust</p>
+      <h2>Good websites earn money because users feel safe using them.</h2>
+    </div>
+    <div class="three-grid">
+      <article class="info-card">
+        <h3>Free first</h3>
+        <p>Users can test the value before paying. That lowers risk and improves conversion quality.</p>
+      </article>
+      <article class="info-card">
+        <h3>Clear privacy expectations</h3>
+        <p>Voice permission is browser-based and should always be explained honestly before launch.</p>
+      </article>
+      <article class="info-card">
+        <h3>Simple pricing</h3>
+        <p>One free entry point and one clear Pro offer is easier to trust than complicated plans.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="pricing-band" id="pricing">
+    <div class="section-copy">
+      <p class="eyebrow">Pricing</p>
+      <h2>Simple plans for learners and job seekers.</h2>
+      <p class="section-note">Free should be useful. Pro should feel worth paying for.</p>
+    </div>
+    <div class="pricing-grid">
+      {% for plan in payment_plans %}
+      <article class="pricing-card {% if plan.name == 'SpeakHire Pro' %}featured-plan{% endif %}">
+        <span class="plan-tag">{{ plan.tag }}</span>
+        <h3>{{ plan.name }}</h3>
+        <p class="plan-price">{{ plan.price }}</p>
+        <ul class="check-list">
+          {% for feature in plan.features %}
+          <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+        <a class="{% if plan.name == 'SpeakHire Pro' %}primary-button{% else %}secondary-button{% endif %}" href="{{ url_for('register') }}">{{ plan.cta }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="testimonial-band">
+    <div class="section-copy">
+      <p class="eyebrow">Positioning</p>
+      <h2>Designed for students, freshers, and job switchers.</h2>
+    </div>
+    <div class="three-grid">
+      {% for item in testimonials %}
+      <article class="info-card">
+        <p class="quote">“{{ item.quote }}”</p>
+        <strong>{{ item.name }}</strong>
+        <span class="muted-line">{{ item.role }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="faq-band" id="faq">
+    <div class="section-copy">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions users usually ask before signing up.</h2>
+    </div>
+    <div class="faq-list">
+      {% for item in faqs %}
+      <article class="faq-card">
+        <h3>{{ item.q }}</h3>
+        <p>{{ item.a }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

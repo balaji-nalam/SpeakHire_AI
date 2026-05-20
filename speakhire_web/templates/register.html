@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-layout">
+    <article class="auth-showcase floating-card">
+      <p class="eyebrow">Create account</p>
+      <h1 class="auth-title">Start free, build confidence, and move toward better interview results.</h1>
+      <p class="auth-copy">
+        SpeakHire is built for students, freshers, and professionals who want to sound more confident in interviews without feeling judged.
+      </p>
+
+      <div class="auth-points">
+        <div class="auth-point">
+          <strong>Free starter access</strong>
+          <span>Start practicing before paying for anything.</span>
+        </div>
+        <div class="auth-point">
+          <strong>Professional AI feedback</strong>
+          <span>Get guided suggestions that focus on clarity and confidence.</span>
+        </div>
+        <div class="auth-point">
+          <strong>Upgrade path</strong>
+          <span>Move to Pro later for advanced features and saved interview growth.</span>
+        </div>
+      </div>
+
+      <div class="auth-preview-card">
+        <img src="{{ url_for('static', filename='hero-product.png') }}" alt="SpeakHire AI practice preview" class="auth-preview-image" />
+      </div>
+    </article>
+
+    <article class="auth-form-panel floating-card">
+      <div class="auth-form-head">
+        <p class="eyebrow">Sign up</p>
+        <h2 class="auth-form-title">Create your account</h2>
+        <p class="form-note">Set up your profile and open your main practice dashboard.</p>
+      </div>
+
+      <form method="post" class="auth-form">
+        <label>
+          Full name
+          <input type="text" name="full_name" placeholder="Your full name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Minimum 6 characters" required />
+        </label>
+        <button class="primary-button auth-submit" type="submit">Create Account</button>
+      </form>
+
+      <div class="auth-divider"><span>Already registered?</span></div>
+      <a class="secondary-button auth-alt-action" href="{{ url_for('login') }}">Login instead</a>
+    </article>
+  </section>
+</main>
+{% endblock %}

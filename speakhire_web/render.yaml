@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: speakhire-ai
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: SITE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/speakhire.db
+    disk:
+      name: speakhire-data
+      mountPath: /var/data
+      sizeGB: 1
