@@ -1,0 +1,23 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="speakhireStroke" x1="18" y1="14" x2="104" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1567FF"/>
+      <stop offset="1" stop-color="#19C6F3"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#speakhireStroke)" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M75 18L102 34C106 36.5 108.5 40.8 108.5 45.5V71.5C108.5 74.2 109.2 76.8 110.7 79L114.5 84.8C116.2 87.4 115.5 90.9 112.9 92.6L109.8 94.6C108 95.8 107 97.9 107 100.1V104.3C107 111.7 101.5 117.9 94.2 118.7C73.1 121 56.4 124.9 36.5 114.7L17.7 109.2V89.8C17.7 84.9 15.2 80.4 11 77.8L16.2 72.3V47.1C16.2 42 19 37.3 23.6 34.8L57.2 16.4C62.8 13.4 69.5 14 75 18Z"
+      stroke-width="8"
+    />
+    <path d="M55.5 63.4L65.2 73.1L86.3 52" stroke-width="8"/>
+    <path d="M10.5 53.5H31.5" stroke-width="7.5"/>
+    <path d="M10.5 73H28" stroke-width="7.5"/>
+    <path d="M18 93H38" stroke-width="7.5"/>
+    <circle cx="9.8" cy="53.5" r="6.8" stroke-width="6"/>
+    <circle cx="32.4" cy="53.5" r="6.8" stroke-width="6"/>
+    <circle cx="9.8" cy="73" r="6.8" stroke-width="6"/>
+    <circle cx="28.8" cy="73" r="6.8" stroke-width="6"/>
+    <circle cx="39.5" cy="93" r="6.8" stroke-width="6"/>
+  </g>
+</svg>
